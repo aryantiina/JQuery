@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manajemen Data Buku (jQuery)</title>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <style>
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      margin: 40px;
+      background-color: #f5f3e7; /* cream lembut */
+    }
+    h1 {
+      text-align: center;
+      color: #2f4f4f;
+      background-color: #c1e3f5; /* biru muda */
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+    }
+    form {
+      margin: 30px auto;
+      background: #faf9f2; /* cream */
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      max-width: 600px;
+    }
+    input {
+      padding: 8px;
+      margin: 5px;
+      width: 180px;
+      border: 1px solid #c9c1a9; /* khaki lembut */
+      border-radius: 5px;
+      background-color: #fff;
+    }
+    button {
+      padding: 8px 15px;
+      background-color: #5ca4c6; /* biru lembut */
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+    button:hover {
+      background-color: #3c8dad; /* biru lebih tua */
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background-color: #ffffff;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    th, td {
+      border: 1px solid #d8d2b0; /* khaki muda */
+      padding: 10px;
+      text-align: center;
+    }
+    th {
+      background-color: #c1e3f5; /* biru muda */
+      color: #2f4f4f;
+    }
+    tr:nth-child(even) {
+      background-color: #f9f7ef; /* cream lembut */
+    }
+    .hapus {
+      background-color: #dcbf6e; /* khaki keemasan */
+      color: #333;
+      border: none;
+      border-radius: 4px;
+      padding: 5px 10px;
+      cursor: pointer;
+    }
+    .hapus:hover {
+      background-color: #c9ab5f;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>📚 Manajemen Data Buku</h1>
+
+  <form id="formBuku">
+    <input type="text" id="judul" placeholder="Judul Buku" required>
+    <input type="text" id="penulis" placeholder="Penulis" required>
+    <input type="number" id="tahun" placeholder="Tahun" required>
+    <button type="submit">Tambah Buku</button>
+  </form>
+
+  <table id="tabelBuku">
+    <thead>
+      <tr>
+        <th>No</th>
+        <th>Judul Buku</th>
+        <th>Penulis</th>
+        <th>Tahun</th>
+        <th>Aksi</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- Data akan muncul di sini -->
+    </tbody>
+  </table>
+
+  <script>
+    $(document).ready(function() {
+      let daftarBuku = [];
+      
+      function tampilkanData() {
+        let tabel = $("#tabelBuku tbody");
+        tabel.empty();
+
+        if (daftarBuku.length === 0) {
+          tabel.append("<tr><td colspan='5'>Belum ada data buku</td></tr>");
+          return;
+        }
+
+        daftarBuku.forEach((buku, index) => {
+          tabel.append(`
+            <tr>
+              <td>${index + 1}</td>
+              <td>${buku.judul}</td>
+              <td>${buku.penulis}</td>
+              <td>${buku.tahun}</td>
+              <td><button class="hapus" data-index="${index}">Hapus</button></td>
+            </tr>
+          `);
+        });
+      }
+
+      $("#formBuku").on("submit", function(e) {
+        e.preventDefault();
+        const judul = $("#judul").val();
+        const penulis = $("#penulis").val();
+        const tahun = $("#tahun").val();
+
+        daftarBuku.push({ judul, penulis, tahun });
+        tampilkanData();
+
+        $(this).trigger("reset");
+      });
+
+      $("#tabelBuku").on("click", ".hapus", function() {
+        const index = $(this).data("index");
+        daftarBuku.splice(index, 1);
+        tampilkanData();
+      });
+
+      tampilkanData();
+    });
+  </script>
+
+</body>
+</html>
